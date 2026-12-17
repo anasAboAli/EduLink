@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block title %}My profile | EduLink{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="content-narrow"><span class="eyebrow">ACCOUNT SETTINGS</span><h1 class="section-title mt-2">My profile</h1>
+  <div class="profile-summary mb-4"><div class="profile-avatar"><i class="bi bi-person-fill"></i></div><div><h2 class="h5 mb-1">{{ user.get_full_name|default:user.username }}</h2><div class="text-muted small">{{ user.email }}</div><span class="badge text-bg-primary mt-2">{{ profile.get_role_display }}</span>{% if profile.role == 'tutor' and not profile.is_approved %}<span class="badge text-bg-warning mt-2">Awaiting approval</span>{% endif %}</div></div>
+  <div class="form-card"><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' %}<button type="submit" class="btn btn-primary">Save changes</button></form></div>
+</div></div>
+{% endblock %}

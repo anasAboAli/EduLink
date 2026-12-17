@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Booking requests | EduLink{% endblock %}
+{% block content %}
+<div class="container py-5"><span class="eyebrow">TUTOR WORKSPACE</span><h1 class="section-title mt-2 mb-4">Booking requests</h1>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Student</th><th>Session</th><th>Note</th><th>Status</th><th>Actions</th></tr></thead><tbody>{% for booking in bookings %}<tr><td>{{ booking.student.get_full_name|default:booking.student.username }}</td><td>{{ booking.slot.date|date:"M d, Y" }}<div class="small text-muted">{{ booking.slot.start_time|time:"g:i A" }}–{{ booking.slot.end_time|time:"g:i A" }}</div></td><td>{{ booking.note|default:"—"|truncatewords:10 }}</td><td><span class="status-pill status-{{ booking.status }}">{{ booking.get_status_display }}</span></td><td><div class="d-flex flex-wrap gap-1">
+{% if booking.status == 'pending' %}<form method="post" action="{% url 'tutoring:update_booking_status' booking.id 'confirm' %}">{% csrf_token %}<button class="btn btn-sm btn-success">Accept</button></form><form method="post" action="{% url 'tutoring:update_booking_status' booking.id 'cancel' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Reject</button></form>{% elif booking.status == 'confirmed' %}<form method="post" action="{% url 'tutoring:update_booking_status' booking.id 'done' %}">{% csrf_token %}<button class="btn btn-sm btn-primary">Mark done</button></form><form method="post" action="{% url 'tutoring:update_booking_status' booking.id 'cancel' %}">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">Cancel</button></form>{% else %}<span class="text-muted small">No actions</span>{% endif %}
+</div></td></tr>{% empty %}<tr><td colspan="5" class="text-center text-muted py-5">No booking requests yet.</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

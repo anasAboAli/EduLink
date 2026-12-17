@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Review tutor | EduLink{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="form-card content-narrow"><a href="{% url 'tutoring:my_bookings' %}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to bookings</a><h1 class="h2 fw-bold mt-3">Review your session</h1><p class="text-muted">With {{ booking.slot.tutor.get_full_name|default:booking.slot.tutor.username }} · {{ booking.slot.date|date:"M d, Y" }}</p><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' %}<button class="btn btn-primary" type="submit">Submit review</button></form></div></div>
+{% endblock %}

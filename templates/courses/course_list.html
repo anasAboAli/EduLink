@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Explore courses | EduLink{% endblock %}
+{% block content %}
+<section class="hero-section">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</span>
+        <h1 class="display-5 fw-bold text-white mt-3">Learn something <span class="text-accent">new.</span><br>Build something great.</h1>
+        <p class="lead text-white-50 mt-3">Explore expert-led courses or connect with a tutor for a one-to-one learning experience.</p>
+        <a href="{% url 'tutoring:tutor_list' %}" class="btn btn-accent btn-lg mt-2">Find a tutor <i class="bi bi-arrow-right"></i></a>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block"><div class="hero-illustration"><i class="bi bi-journal-richtext"></i><span class="float-bubble bubble-one"><i class="bi bi-lightbulb-fill"></i></span><span class="float-bubble bubble-two"><i class="bi bi-award-fill"></i></span><span class="float-bubble bubble-three">Learn. Grow. Repeat.</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="container py-5">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
+    <div><span class="eyebrow text-primary">KNOWLEDGE AWAITS</span><h2 class="section-title mt-2">Explore courses</h2><p class="text-muted mb-0">Find the right course for your goals.</p></div>
+    <span class="text-muted small">{{ page_obj.paginator.count }} course{{ page_obj.paginator.count|pluralize }}</span>
+  </div>
+  <form method="get" class="filter-panel row g-2 align-items-end mb-4">
+    <div class="col-md-5"><label class="form-label" for="id_q">Search courses</label><input class="form-control" id="id_q" type="search" name="q" value="{{ query }}" placeholder="Search by title or topic"></div>
+    <div class="col-md-3"><label class="form-label" for="id_category">Category</label><select class="form-select" id="id_category" name="category"><option value="">All categories</option>{% for category in categories %}<option value="{{ category.slug }}" {% if selected_category == category.slug %}selected{% endif %}>{{ category.name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><label class="form-label" for="id_level">Level</label><select class="form-select" id="id_level" name="level"><option value="">All levels</option>{% for value,label in levels %}<option value="{{ value }}" {% if selected_level == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit"><i class="bi bi-search"></i> Filter</button></div>
+  </form>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for course in page_obj %}{% include 'courses/_course_card.html' %}{% empty %}<div class="col-12"><div class="empty-state"><i class="bi bi-journal-x"></i><h3>No courses found</h3><p>Try changing your search or filters.</p></div></div>{% endfor %}
+  </div>
+  {% if page_obj.paginator.num_pages > 1 %}
+  <nav class="mt-5" aria-label="Course pages"><ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}<li class="page-item"><a class="page-link" href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&level={{ selected_level|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a></li>{% else %}<li class="page-item disabled"><span class="page-link">Previous</span></li>{% endif %}
+    <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+    {% if page_obj.has_next %}<li class="page-item"><a class="page-link" href="?q={{ query|urlencode }}&category={{ selected_category|urlencode }}&level={{ selected_level|urlencode }}&page={{ page_obj.next_page_number }}">Next</a></li>{% else %}<li class="page-item disabled"><span class="page-link">Next</span></li>{% endif %}
+  </ul></nav>{% endif %}
+</section>
+{% endblock %}

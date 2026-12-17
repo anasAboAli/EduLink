@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Favorite courses | EduLink{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="mb-4"><span class="eyebrow">YOUR SHORTLIST</span><h1 class="section-title mt-2">Favorite courses</h1></div>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">{% for course in courses %}{% include 'courses/_course_card.html' %}{% empty %}<div class="col-12"><div class="empty-state"><i class="bi bi-heart"></i><h3>No favorites yet</h3><p>Save courses you want to come back to.</p><a href="{% url 'courses:course_list' %}" class="btn btn-primary">Explore courses</a></div></div>{% endfor %}</div>
+</div>
+{% endblock %}

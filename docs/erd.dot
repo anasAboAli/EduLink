@@ -1,0 +1,25 @@
+digraph EduLinkERD {
+  graph [rankdir=LR, splines=polyline, nodesep=0.55, ranksep=0.85, bgcolor="white", pad=0.25, label="EduLink — Entity Relationship Diagram", labelloc=t, fontsize=22, fontname="Arial", fontcolor="#19375d"];
+  node [shape=plain, fontname="Arial"];
+  edge [color="#5d7891", penwidth=1.4, arrowsize=0.8, fontname="Arial", fontsize=10, fontcolor="#405a74"];
+  User [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#19375d" COLSPAN="2"><FONT COLOR="white"><B>USER (Django auth)</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">username, email</TD></TR></TABLE>>];
+  Profile [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#148e99" COLSPAN="2"><FONT COLOR="white"><B>PROFILE</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"><B>FK / O2O</B></TD><TD ALIGN="LEFT">user_id</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">role, is_approved</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">specialization, hourly_rate</TD></TR></TABLE>>];
+  Category [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#19375d" COLSPAN="2"><FONT COLOR="white"><B>CATEGORY</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">name, slug</TD></TR></TABLE>>];
+  Course [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#148e99" COLSPAN="2"><FONT COLOR="white"><B>COURSE</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">tutor_id, category_id</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">title, description, level</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">price, is_published</TD></TR></TABLE>>];
+  Lesson [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#19375d" COLSPAN="2"><FONT COLOR="white"><B>LESSON</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">course_id</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">title, content, order</TD></TR></TABLE>>];
+  Enrollment [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#148e99" COLSPAN="2"><FONT COLOR="white"><B>ENROLLMENT</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">student_id, course_id</TD></TR><TR><TD ALIGN="LEFT"><B>M2M</B></TD><TD ALIGN="LEFT">completed_lessons</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">enrolled_at</TD></TR></TABLE>>];
+  Slot [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#19375d" COLSPAN="2"><FONT COLOR="white"><B>AVAILABILITY_SLOT</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">tutor_id</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">date, start_time, end_time</TD></TR></TABLE>>];
+  Booking [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#148e99" COLSPAN="2"><FONT COLOR="white"><B>BOOKING</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"><B>FK</B></TD><TD ALIGN="LEFT">student_id, slot_id</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">status, note</TD></TR></TABLE>>];
+  Review [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="7"><TR><TD BGCOLOR="#19375d" COLSPAN="2"><FONT COLOR="white"><B>REVIEW</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT">id</TD></TR><TR><TD ALIGN="LEFT"><B>FK / O2O</B></TD><TD ALIGN="LEFT">booking_id</TD></TR><TR><TD ALIGN="LEFT"> </TD><TD ALIGN="LEFT">rating, comment</TD></TR></TABLE>>];
+  User -> Profile [label="1 : 1"];
+  User -> Course [label="tutor 1 : N"];
+  Category -> Course [label="1 : N"];
+  Course -> Lesson [label="1 : N"];
+  User -> Enrollment [label="student 1 : N"];
+  Course -> Enrollment [label="1 : N"];
+  Enrollment -> Lesson [label="M : N completed"];
+  User -> Slot [label="tutor 1 : N"];
+  User -> Booking [label="student 1 : N"];
+  Slot -> Booking [label="1 : N (history)"];
+  Booking -> Review [label="1 : 0..1"];
+}

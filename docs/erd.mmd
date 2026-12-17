@@ -1,0 +1,73 @@
+erDiagram
+    USER ||--|| PROFILE : has
+    USER ||--o{ COURSE : tutors
+    CATEGORY ||--o{ COURSE : classifies
+    COURSE ||--o{ LESSON : contains
+    USER ||--o{ ENROLLMENT : makes
+    COURSE ||--o{ ENROLLMENT : receives
+    ENROLLMENT }o--o{ LESSON : completed_lessons
+    USER ||--o{ AVAILABILITY_SLOT : publishes
+    USER ||--o{ BOOKING : student_bookings
+    AVAILABILITY_SLOT ||--o{ BOOKING : receives
+    BOOKING ||--o| REVIEW : has
+
+    USER {
+        bigint id PK
+        string username
+        string email
+    }
+    PROFILE {
+        bigint id PK
+        bigint user_id FK
+        string role
+        boolean is_approved
+        string specialization
+        decimal hourly_rate
+    }
+    CATEGORY {
+        bigint id PK
+        string name
+        string slug
+    }
+    COURSE {
+        bigint id PK
+        bigint tutor_id FK
+        bigint category_id FK
+        string title
+        string level
+        decimal price
+        boolean is_published
+    }
+    LESSON {
+        bigint id PK
+        bigint course_id FK
+        string title
+        text content
+        int order
+    }
+    ENROLLMENT {
+        bigint id PK
+        bigint student_id FK
+        bigint course_id FK
+        datetime enrolled_at
+    }
+    AVAILABILITY_SLOT {
+        bigint id PK
+        bigint tutor_id FK
+        date date
+        time start_time
+        time end_time
+    }
+    BOOKING {
+        bigint id PK
+        bigint student_id FK
+        bigint slot_id FK
+        string status
+        text note
+    }
+    REVIEW {
+        bigint id PK
+        bigint booking_id FK
+        int rating
+        text comment
+    }

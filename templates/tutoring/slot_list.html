@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% block title %}Availability | EduLink{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="d-flex justify-content-between align-items-center gap-3 mb-4"><div><span class="eyebrow">YOUR SCHEDULE</span><h1 class="section-title mt-2">Availability slots</h1></div><a class="btn btn-primary" href="{% url 'tutoring:slot_create' %}"><i class="bi bi-plus-lg"></i> Add a time</a></div>
+<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Date</th><th>Time</th><th>Booking</th><th></th></tr></thead><tbody>{% for slot in slots %}<tr><td>{{ slot.date|date:"D, M d, Y" }}</td><td>{{ slot.start_time|time:"g:i A" }} – {{ slot.end_time|time:"g:i A" }}</td><td>{% with active=slot.bookings.all %}{% for booking in active %}<span class="status-pill status-{{ booking.status }}">{{ booking.get_status_display }}</span>{% empty %}<span class="text-success small">Available</span>{% endfor %}{% endwith %}</td><td><form method="post" action="{% url 'tutoring:slot_delete' slot.id %}" class="d-inline">{% csrf_token %}<button class="btn btn-sm btn-outline-danger" type="submit">Delete</button></form></td></tr>{% empty %}<tr><td colspan="4" class="text-center text-muted py-5">No availability published yet.</td></tr>{% endfor %}</tbody></table></div>
+</div>
+{% endblock %}

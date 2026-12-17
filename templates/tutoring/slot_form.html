@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}{{ title }} | EduLink{% endblock %}
+{% block content %}
+<div class="container py-5"><div class="form-card content-narrow"><a href="{% url 'tutoring:slot_list' %}" class="text-decoration-none"><i class="bi bi-arrow-left"></i> Back to availability</a><h1 class="h2 fw-bold mt-3 mb-4">{{ title }}</h1><form method="post" novalidate>{% csrf_token %}{% include 'partials/form_fields.html' %}<button type="submit" class="btn btn-primary">Publish slot</button></form></div></div>
+{% endblock %}
